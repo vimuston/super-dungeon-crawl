@@ -75,6 +75,8 @@ build() {
         || { echo "run 'scripts/crossbuild-android.sh build' first" >&2; exit 1; }
     rsync -a "$out/jniLibs/" "$work/android/app/src/main/jniLibs/"
     rsync -a "$out/assets/" "$work/android/app/src/main/assets/"
+    # the GPL requires a copy of the licence with every binary
+    cp "$HERE/LICENSE" "$HERE/NOTICE" "$work/android/app/src/main/assets/"
     echo "sdk.dir=$SDK" > "$work/android/local.properties"
     # Google Play rejects native code that isn't 16 KB page aligned
     python3 "$HERE/scripts/check_page_align.py" "$out/jniLibs/arm64-v8a/"*.so
